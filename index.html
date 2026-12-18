@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculator</title>
+    <style>
+        .calculator {
+            background-color: white;
+            padding: 30px;
+            width: 300px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        #result {
+            color: #15803d;
+            margin-top: 20px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h1>Calculator</h1>
+       <label>num1</label> <input type="number" id="num1" placeholder="Enter first number"><br>
+        <label>num2</label>  <input type="number" id="num2" placeholder="Enter second number"><br>
+        <select id="operator">
+            <option value="+">Addition</option>
+            <option value="-">Subtraction </option>
+            <option value="*">Multiplication </option>
+            <option value="/">Division </option>
+        </select>
+        <button onclick="calculate()">Calculate</button>
+        <h2 id="result">Result:</h2>
+    </div>
+    <script>
+        function calculate() {
+            let num1 = parseFloat(document.getElementById("num1").value);
+            let num2 = parseFloat(document.getElementById("num2").value);
+            let operator = document.getElementById("operator").value;
+            let result;
+            if (isNaN(num1) || isNaN(num2)) {
+                result = "Please enter both numbers.";
+            }
+            else {
+                switch (operator) {
+                    case "+":
+                        result = num1 + num2;
+                        break;
+                    case "-":
+                        result = num1 - num2;
+                        break;
+                    case "*":
+                        result = num1 * num2;
+                        break;
+                    case "/":
+                        if (num2 === 0) {
+                            result = "Cannot divide by zero";
+                        }
+                        else {
+                            result = num1 / num2;
+                        }
+                        break;
+                    default:
+                        result = "Invalid Operator";
+                }
+            }
+            document.getElementById("result").innerHTML =  "Result: " + result;
+        }
+    </script>
+</body>
+</html>
